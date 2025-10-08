@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Milix Chatbot</title>
+  <link rel="stylesheet" href="Style2.css"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Material+Symbols+Outlined"/>
+</head>
+<body class="show-chatbot">
+  <button class="Chat-toggler">
+    <span class="material-symbols-outlined">mode_comment</span>
+    <span class="material-symbols-outlined">close</span>
+  </button>
+
+  <div class="history-panel">
+    <h3>Historique</h3>
+    <ul id="history-list"></ul>
+    <button id="clear-history" title="Supprimer l'historique">🗑️ Supprimer l'historique</button>
+  </div>
+
+  <div class="Chatbot">
+    <header>
+      <img src="Milix.jpg" alt="Milix" class="bot-avatar" />
+      <h2>MILIX</h2>
+    </header>
+
+    <ul class="Chatbox" id="chatbox"></ul>
+
+    <div class="Chat-input">
+
+      <!-- Aperçu de la réponse (caché par défaut) -->
+      <div id="reply-preview" class="reply-preview" style="display:none;">
+        <div class="reply-strip"></div>
+        <div class="reply-content">
+          <div class="reply-author">Vous répondez à :</div>
+          <div class="reply-text" id="reply-text"></div>
+        </div>
+        <span id="reply-close" class="material-symbols-outlined">close</span>
+      </div>
+
+      <textarea placeholder="Enter a message..." required></textarea>
+
+      <input type="file" id="fileInput" accept="image/*,video/*,audio/*" style="display: none;">
+      <label for="fileInput" class="material-symbols-outlined upload-icon" title="Upload">attach_file</label>
+
+      <!-- Bouton Emoji -->
+      <button id="emojiBtn" class="material-symbols-outlined upload-icon" title="Emoji">mood</button>
+      <!-- Panneau Emoji -->
+      <div id="emoji-panel" class="emoji-panel" style="display:none;"></div>
+
+      <!-- Voice -->
+      <button id="voiceBtn" class="material-symbols-outlined upload-icon" title="Record voice">mic</button>
+
+      <span id="sent-btn" class="material-symbols-outlined">send</span>
+
+      <div id="voice-recorder-ui" style="display:none; align-items:center; gap:10px;">
+        <span id="voice-timer">00:00</span>
+        <button id="cancel-voice" title="Annuler" class="material-symbols-outlined" style="color:red;">delete</button>
+      </div>
+      <!-- Bouton caméra -->
+      <button id="cameraBtn" class="material-symbols-outlined upload-icon" title="Caméra">videocam</button>
+
+      <!-- Aperçu de la vidéo pendant l'enregistrement -->
+      <div id="video-preview-container" style="display: none;">
+        <video id="video-preview" autoplay muted playsinline></video>
+        <span id="video-timer">00:00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu contextuel -->
+  <div id="context-menu">
+    <button data-action="reply">↩️ Répondre</button>
+    <button data-action="delete">🗑️ Supprimer</button>
+  </div>
+
+  <script src="Script1.js"></script>
+</body>
+</html>
